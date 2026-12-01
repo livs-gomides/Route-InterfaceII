@@ -12,55 +12,55 @@ public partial class PermissionMicrophonePage : ContentPage
 
     private async void OnAllowClicked(object sender, EventArgs e)
     {
-        //try
-        //{
-        //    var status = await Permissions.CheckStatusAsync<
-        //        Permissions.Microphone>();
+        try
+        {
+            var status = await Permissions.CheckStatusAsync<
+                Permissions.Microphone>();
 
-        //    if (status != PermissionStatus.Granted)
-        //    {
-        //        status = await Permissions.RequestAsync<
-        //            Permissions.Microphone>();
-        //    }
+            if (status != PermissionStatus.Granted)
+            {
+                status = await Permissions.RequestAsync<
+                    Permissions.Microphone>();
+            }
 
-        //    if (status == PermissionStatus.Granted)
-        //    {
+            if (status == PermissionStatus.Granted)
+            {
                 await Shell.Current.GoToAsync(
                     nameof(PermissionBluetoothPage));
-        //    }
-        //    else
-        //    {
-        //        await DisplayAlert(
-        //            "Permissão necessária",
-        //            "Para utilizar os comandos de voz do Route, permita o acesso ao microfone nas configurações do dispositivo.",
-        //            "OK");
-        //    }
-        //}
-        //catch (FeatureNotSupportedException)
-        //{
-        //    await DisplayAlert(
-        //        "Recurso indisponível",
-        //        "O acesso ao microfone não é suportado nesta plataforma.",
-        //        "OK");
-        //}
-        //catch (PermissionException)
-        //{
-        //    await DisplayAlert(
-        //        "Erro de permissão",
-        //        "Não foi possível solicitar o acesso ao microfone.",
-        //        "OK");
-        //}
-        //catch (Exception)
-        //{
-        //    await DisplayAlert(
-        //        "Erro",
-        //        "Ocorreu um problema ao solicitar o microfone.",
-        //        "OK");
-        //}
+            }
+            else
+            {
+                await DisplayAlert(
+                    "Permissão Necessária",
+                    "Para utilizar os comandos de voz do route, permita o acesso ao microfone nas configurações do dispositivo.",
+                    "Ok");
+            }
+        }
+        catch (FeatureNotSupportedException)
+        {
+            await DisplayAlert(
+                "Recurso Indisponível",
+                "O acesso ao microfone não é suportado nesta plataforma.",
+                "Ok");
+        }
+        catch (PermissionException)
+        {
+            await DisplayAlert(
+                "Erro de Permissão",
+                "Não foi possível solicitar o acesso ao microfone.",
+                "Ok");
+        }
+        catch (Exception)
+        {
+            await DisplayAlert(
+                "Erro",
+                "Ocorreu um problema ao solicitar o microfone.",
+                "Ok");
+        }
     }
 
     private async void OnDenyClicked(object sender, EventArgs e)
     {
-        // Permanece na tela caso o usuário negue a permissão.
+
     }
 }

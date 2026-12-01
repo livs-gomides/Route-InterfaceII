@@ -11,51 +11,52 @@ public partial class PermissionBluetoothPage : ContentPage
 
     private async void OnAllowClicked(object sender, EventArgs e)
     {
-        //try
-        //{
-        //var status = await Permissions.CheckStatusAsync<
-        //    Permissions.Bluetooth>();
+        try
+        {
+            var status = await Permissions.CheckStatusAsync<
+                Permissions.Bluetooth>();
 
-        //if (status != PermissionStatus.Granted)
-        //{
-        //    status = await Permissions.RequestAsync<
-        //        Permissions.Bluetooth>();
-        //}
+            if (status != PermissionStatus.Granted)
+            {
+                status = await Permissions.RequestAsync<
+                    Permissions.Bluetooth>();
+            }
 
-        //if (status == PermissionStatus.Granted)
-        //{
-        // Avança diretamente para o Assistente Virtual.
+            if (status == PermissionStatus.Granted)
+            {
+                //avança diretamente para o assistente virtual.
         await Shell.Current.GoToAsync(
             nameof(AssistantPage));
-        //    }
-        //    else
-        //    {
-        //        await DisplayAlert(
-        //            "Permissão necessária",
-        //            "Para utilizar os comandos de voz do Route, permita o acesso ao microfone nas configurações do dispositivo.",
-        //            "OK");
-        //    }
-        //}
-        //catch (FeatureNotSupportedException)
-        //{
-        //    await DisplayAlert(
-        //        "Recurso indisponível",
-        //        "O acesso ao BLUETOOTH não é suportado nesta plataforma.",
-        //        "OK");
-        //}
-        //catch (PermissionException)
-        //{
-        //    await DisplayAlert(
-        //        "Erro de permissão",
-        //        "Não foi possível solicitar o acesso ao BLUETOOTH.",
-        //        "OK");
-        //}
-        //catch (Exception)
-        //{
-        //    await DisplayAlert(
-        //        "Erro",
-        //        "Ocorreu um problema ao solicitar o BLUETOOTH.",
-        //        "OK");
-        //}
+            }
+
+            else
+            {
+                await DisplayAlert(
+                    "Permissão necessária",
+                    "Para utilizar os comandos de voz do Route, permita o acesso ao microfone nas configurações do dispositivo.",
+                    "OK");
+            }
+        }
+        catch (FeatureNotSupportedException)
+        {
+    await DisplayAlert(
+        "Recurso indisponível",
+        "O acesso ao BLUETOOTH não é suportado nesta plataforma.",
+        "OK");
+}
+        catch (PermissionException)
+        {
+    await DisplayAlert(
+        "Erro de permissão",
+        "Não foi possível solicitar o acesso ao BLUETOOTH.",
+        "OK");
+}
+        catch (Exception)
+        {
+    await DisplayAlert(
+        "Erro",
+        "Ocorreu um problema ao solicitar o BLUETOOTH.",
+        "OK");
+}
     }
 }
