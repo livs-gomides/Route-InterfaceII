@@ -7,7 +7,6 @@
     Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto, *, Auto">
-        <!-- CABEÇALHO (ZIndex alto para nunca ser bloqueado pela área central) -->
         <Grid
             Grid.Row="0"
             ZIndex="10"
@@ -45,45 +44,111 @@
             </Border>
         </Grid>
 
-        <!-- ÁREA CENTRAL DO ASSISTENTE -->
-        <VerticalStackLayout
-            Grid.Row="1"
-            ZIndex="1"
-            HorizontalOptions="Center"
-            VerticalOptions="Center"
-            Spacing="30">
+        <ScrollView Grid.Row="1" ZIndex="1">
+            <VerticalStackLayout
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Padding="20,10"
+                Spacing="20">
 
-            <!-- Texto de Status Acima -->
-            <Label
-                x:Name="AssistantTitle"
-                Text="Pronto"
-                TextColor="White"
-                FontSize="26"
-                FontAttributes="Bold"
-                HorizontalTextAlignment="Center" />
+                <Label
+                    x:Name="AssistantTitle"
+                    Text="Pronto"
+                    TextColor="White"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center" />
 
-            <!-- Botão/Imagem Central do Assistente -->
-            <ImageButton
-                x:Name="AssistantButton"
-                Source="assistant_button.png"
-                WidthRequest="250"
-                HeightRequest="250"
-                Aspect="AspectFit"
-                BackgroundColor="Transparent"
-                SemanticProperties.Description="Botão do assistente de voz"
-                Clicked="OnAssistantTapped" />
+                <ImageButton
+                    x:Name="AssistantButton"
+                    Source="assistant_button.png"
+                    WidthRequest="230"
+                    HeightRequest="230"
+                    Aspect="AspectFit"
+                    BackgroundColor="Transparent"
+                    SemanticProperties.Description="Botão do assistente de voz"
+                    Clicked="OnAssistantTapped" />
 
-            <!-- Texto de Ação Abaixo -->
-            <Label
-                x:Name="AssistantActionText"
-                Text="Toque para Falar"
-                TextColor="White"
-                FontSize="20"
-                FontAttributes="Bold"
-                HorizontalTextAlignment="Center" />
-        </VerticalStackLayout>
+                <Label
+                    x:Name="AssistantActionText"
+                    Text="Toque para Falar"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center" />
 
-        <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8" MaximumWidthRequest="360">
+                    <Entry
+                        x:Name="ManualCommandEntry"
+                        Grid.Column="0"
+                        Placeholder="Ou digite o destino (ex: Refeitório)"
+                        PlaceholderColor="#888888"
+                        TextColor="White"
+                        BackgroundColor="#1A1A2E" />
+                    <Button
+                        Grid.Column="1"
+                        Text="Buscar"
+                        BackgroundColor="#454545"
+                        TextColor="White"
+                        Clicked="OnManualSearchClicked" />
+                </Grid>
+
+                <Border
+                    x:Name="SimulationPanel"
+                    IsVisible="False"
+                    BackgroundColor="#16162A"
+                    Stroke="#FFC800"
+                    StrokeThickness="1"
+                    Padding="15"
+                    MaximumWidthRequest="360">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            x:Name="FoundLocationLabel"
+                            TextColor="#FFC800"
+                            FontSize="16"
+                            FontAttributes="Bold" />
+                        <Label
+                            x:Name="BeaconInfoLabel"
+                            TextColor="#CCCCCC"
+                            FontSize="13" />
+
+                        <Button
+                            Text="Simular Criação de Beacon neste Local"
+                            BackgroundColor="#454545"
+                            TextColor="White"
+                            HeightRequest="44"
+                            CornerRadius="8"
+                            Clicked="OnSimulateCreateBeaconClicked" />
+
+                        <Button
+                            x:Name="SimulateRouteButton"
+                            Text="Simular Deslocamento BLE"
+                            BackgroundColor="#FFC800"
+                            TextColor="#000000"
+                            FontAttributes="Bold"
+                            HeightRequest="44"
+                            CornerRadius="8"
+                            Clicked="OnSimulateNavigationClicked" />
+
+                        <ProgressBar
+                            x:Name="ProximityProgressBar"
+                            Progress="0"
+                            ProgressColor="#FFC800" />
+
+                        <Label
+                            x:Name="TelemetryLabel"
+                            Text="Aguardando simulação de sinal..."
+                            TextColor="White"
+                            FontSize="13" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
         <Grid
             Grid.Row="2"
             ZIndex="10"
@@ -92,7 +157,6 @@
             ColumnSpacing="2"
             BackgroundColor="#050514">
 
-            <!-- Botão Home -->
             <Border Grid.Column="0" BackgroundColor="#454545" StrokeThickness="0">
                 <Image
                     Source="home_icon.png"
@@ -103,7 +167,6 @@
                     SemanticProperties.Description="Início" />
             </Border>
 
-            <!-- Botão Locais Salvos -->
             <Border Grid.Column="1" BackgroundColor="#454545" StrokeThickness="0">
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnSavedPlacesTapped" />
