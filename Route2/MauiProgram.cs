@@ -1,6 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
-using Route2.Services;
-using Route2.PagesApp; 
+﻿using CommunityToolkit.Maui;
+using Microsoft.Extensions.Logging;
 
 namespace Route2
 {
@@ -11,6 +10,7 @@ namespace Route2
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -20,13 +20,6 @@ namespace Route2
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
-
-            builder.Services.AddSingleton(new HttpClient());
-
-            builder.Services.AddTransient<AuthService>();
-
-            builder.Services.AddTransient<SignIn>();
-            builder.Services.AddTransient<SignUp>();
 
             return builder.Build();
         }
